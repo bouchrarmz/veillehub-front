@@ -1,3 +1,41 @@
+<?php
+
+require __DIR__ . "/../config/database.php";
+$nom_prenom="";
+$email="";
+$class="";
+$err=[];
+if($_SERVER['REQUEST_METHOD']=== 'POST'){
+$nom_prenom= trim($_POST['nom']);
+$email=trim($_POST['email']);
+$class= $_POST['classe'];
+if ($nom_prenom ===''){
+    $err[]='le nom est obligatoire ';
+}
+if (filter_var($email, FILTER_VALIDATE_EMAIL) === false){
+$err[]='email invalide ';
+}
+if (count($err)===0){
+    $pdo->exec("INSERT INTO apprenants (Nom_prenom , Email , Classe) values
+     ('$nom_prenom','$email','$class')" );
+      header('Location: index.php?message=ajout');
+exit;
+}
+
+
+
+}
+
+
+
+
+
+
+?>
+
+
+
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -42,13 +80,10 @@
     <form class="form" method="post" action="" novalidate>
         <div class="form-row">
             <div>
-                <label for="nom">Nom</label>
+                <label for="nom">Nom et Prénom</label>
                 <input type="text" id="nom" name="nom" value="">
             </div>
-            <div>
-                <label for="prenom">Prénom</label>
-                <input type="text" id="prenom" name="prenom" value="">
-            </div>
+           
         </div>
 
         <div>

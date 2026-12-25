@@ -4,22 +4,39 @@ $id= $_GET['id'];
 
 if($_SERVER['REQUEST_METHOD']=== 'POST'){
 $titre = trim($_POST['titre']);
-$Catgorie = $_POST['Catgorie'];
+$Catgorie = $_POST['categorie'];
 var_dump($Catgorie);
 $Difficulte= $_POST['difficulte'];
 $Description_s=$_POST['Description_s'];
-$formateur_id =(int) $_POST['Formateur_id'];
+$formateur_id =(int) $_POST['formateur_id'];
 $pdo->query("UPDATE sujets SET titre ='$titre' , Catgorie = '$Catgorie' , Difficulte ='$Difficulte' 
-, Description_s = '$Description_S' ,Formateur_id ='$formateur_id' where id = $id");
+, Description_s = '$Description_s' ,Formateur_id ='$formateur_id' where id = $id");
 header("Location: index.php");
+
 exit;
 }
+echo $sujets['Description_s'] ;
+
+
 
 ?>
 <?php
-$sujets=$pdo->query("SELECT sujets.* formateurs.nom_prenom, formateur.id from sujets left join formateurs on for where id = $id")->fetch();
-// var_dump($sujets);
-$formateur=$pdo->query("SELECT nom_prenom, id from formateurs where id = $id ")->fetchAll();
+$sujets=$pdo->query("SELECT 
+        sujets.*, 
+        formateurs.Nom_prenom , Formateur_id
+    FROM sujets 
+    LEFT JOIN formateurs ON sujets.Formateur_id = formateurs.id 
+    WHERE sujets.id = $id")->fetch();
+
+
+
+$formateurs=$pdo->query("SELECT * from formateurs ")->fetchAll();
+
+
+
+$formateur_id = $sujets['Formateur_id'];
+
+
 
 
 ?>
@@ -67,12 +84,10 @@ $formateur=$pdo->query("SELECT nom_prenom, id from formateurs where id = $id ")-
 <section class="card">
     <form class="form" method="post" action="" novalidate>
         <input type="hidden" name="id" value="1">
-
         <div>
             <label for="titre">Titre</label>
-            <input type="text" id="titre" name="titre" value="<?php $sujets['titre']?>">
+            <input type="text" id="titre" name="titre" value="<?= htmlspecialchars($sujets['titre']) ?>">
         </div>
-
         <div class="form-row">
             <div>
                 <label for="categorie">Catégorie</label>
@@ -88,27 +103,32 @@ $formateur=$pdo->query("SELECT nom_prenom, id from formateurs where id = $id ")-
             <div>
                 <label for="difficulte">Difficulté</label>
                 <select id="difficulte" name="difficulte">
-                    <option value="1" > 1 · Facile</option>
-                    <option value="2">2 · Moyen</option>
-                    <option value="3">3 · Difficile</option>
+                    <option value="1"  <?= $sujets['Difficulte'] == '1' ? 'selected' : '' ?>> 1 · Facile</option>
+                    <option value="2" <?= $sujets['Difficulte'] == '2' ? 'selected' : '' ?>>2 · Moyen</option>
+                    <option value="3" <?= $sujets['Difficulte'] == '3' ? 'selected' : '' ?>>3 · Difficile</option>
                 </select>
             </div>
         </div>
 
         <div>
+            
             <label for="formateur_id">Proposé par</label><a href=""></a>
-            <select id="formateur_id" name="formateur_id">
-                 <?php foreach ($formateur as $f): ?>
-            <option value="<?= $sujets['formateur_id'] ?>" <?= ($f['id'] == $sujets['formateur_id']) ? 'selected' : '' ?>>
-                <?= htmlspecialchars($f['nom']) ?>
-            </option>
-        <?php endforeach; ?>
+           
+
+
+
+            <select id="formateur_id" name="formateur_id" style="color:black;">
+                <?php foreach ($formateurs as $formateur): ?>
+                    <option value="<?= $formateur['id'] ?>" <?= $formateur_id == $formateur['id'] ? 'selected' : '' ?>>
+                        <?= $formateur['nom_prenom']  ?>
+                    </option>
+                <?php endforeach; ?>
             </select>
         </div>
 
         <div>
             <label for="description">Description <span class="hint">(facultatif)</span></label>
-            <textarea id="description" name="description">Image, conteneur, docker run, docker ps, docker exec.</textarea>
+            <textarea id="description" name="description"><?= htmlspecialchars($sujets['Description_s']) ?></textarea>
         </div>
 
         <div class="form-actions">

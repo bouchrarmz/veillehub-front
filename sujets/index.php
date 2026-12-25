@@ -59,12 +59,19 @@ $sujets = $pdo->query($req)->fetchAll();
                 <?php foreach ($sujets as $sujet):?>
                 <td><?= $sujet['titre']?></td>
                 <td><span class="badge"><?= $sujet['Catgorie']?></span></td>
-                <td><span class="badge badge-green"> <?= match ($sujet["difficulte"]) {
-            1 => "Facile",
-            2 => "Moyen",
-            3 => "Difficile",
-            default => "Inconnue"
-        } ?></span></td>
+                <?php
+[$classeBadge, $texteDifficulte] = match ((int) $sujet["Difficulte"]) {
+    1 => ["badge-green", "Facile"],
+    2 => ["badge-yellow", "Moyen"],
+    3 => ["badge-red", "Difficile"],
+    default => ["badge-gray", "Inconnue"]
+};
+?>
+                <td>
+    <span class="badge <?= $classeBadge ?>">
+        <?= $texteDifficulte ?>
+    </span>
+</td>
                 <td><?= $sujet['Nom_prenom']?></td>
                 <td class="actions">
                     <a class="btn btn-light btn-sm" href="../sujets/edit.php?id=<?= $sujet['id']?>">Modifier</a>

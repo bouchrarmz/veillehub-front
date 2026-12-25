@@ -7,7 +7,7 @@ $Difficulte= '';
 $Description_s='';
 $formateur_id = 0;
 if( $_SERVER['REQUEST_METHOD']=== 'POST'){
-$titre = trim($_POST['titre']);
+$titre = trim($_POST['titre'] ?? '' );
 $Catgorie = $_POST['categorie'];
 $Difficulte= $_POST['difficulte'];
 $Description_s=$_POST['description'];
@@ -25,11 +25,13 @@ if($formateur_id===0){
 $erreurs[] = 'Merci de choisir le formateur.';
 }
 if(count($erreurs)===0){
-    $pdo->exec("INSERT INTO sujets (titre ,Catgorie ,Difficulte ,Description_s , formateur_id) VALUES ('$titre' ,'$Catgorie' ,'$Difficulte' ,'$Description_s' , '$formateur_id')");
+    $pdo->exec("INSERT INTO sujets (titre ,Catgorie ,Difficulte ,Description_s , Formateur_id) 
+    VALUES ('$titre' ,'$Catgorie' ,'$Difficulte' ,'$Description_s' , '$formateur_id')");
     header('Location: index.php?message=ajout');
 exit;
 }
 }
+$formateur=$pdo->query('SELECT * FROM formateurs');
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -40,7 +42,7 @@ exit;
     <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
-    <?php print_r($sujets) ?>
+    
 <!-- Barre de navigation -->
 <header class="topbar">
     <div class="topbar-inner">
@@ -106,8 +108,9 @@ exit;
             <label for="formateur_id">Proposé par</label>
             <select id="formateur_id" name="formateur_id">
                 <option value="">— Choisir un formateur —</option>
-                <option value="1">Karim Alaoui</option>
-                <option value="2">Nadia Chraibi</option>
+                <?php foreach ($formateur as $S) :?> 
+                <option value="<?= $S['id']?>" > <?= $S['nom_prenom']?></option>
+                <?php endforeach ;?>
             </select>
         </div>
 
