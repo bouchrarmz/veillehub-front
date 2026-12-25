@@ -1,3 +1,9 @@
+ <?php
+require '/home/bouchrarmz/Downloads/veillehub-front-6b255138c046c572778752/veillehub-front/config/database.php';
+$req='SELECT sujets.id ,sujets.titre, sujets.Catgorie, sujets.Difficulte , formateurs.Nom_prenom from sujets LEFT join formateurs ON sujets.Formateur_id = formateurs.id';
+$sujets = $pdo->query($req)->fetchAll();
+
+?> 
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -8,6 +14,7 @@
 </head>
 <body>
 <!-- Barre de navigation -->
+ 
 <header class="topbar">
     <div class="topbar-inner">
         <a class="brand" href="../index.php">Veille<span>Hub</span></a>
@@ -49,31 +56,27 @@
         </thead>
         <tbody>
             <tr>
-                <td>Docker pour les débutants</td>
-                <td><span class="badge">Outils</span></td>
-                <td><span class="badge badge-green">Facile</span></td>
-                <td>Karim Alaoui</td>
+                <?php foreach ($sujets as $sujet):?>
+                <td><?= $sujet['titre']?></td>
+                <td><span class="badge"><?= $sujet['Catgorie']?></span></td>
+                <td><span class="badge badge-green"> <?= match ($sujet["difficulte"]) {
+            1 => "Facile",
+            2 => "Moyen",
+            3 => "Difficile",
+            default => "Inconnue"
+        } ?></span></td>
+                <td><?= $sujet['Nom_prenom']?></td>
                 <td class="actions">
-                    <a class="btn btn-light btn-sm" href="../sujets/edit.php?id=1">Modifier</a>
-                    <form method="post" action="#">
-                        <input type="hidden" name="id" value="1">
-                        <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>
+                    <a class="btn btn-light btn-sm" href="../sujets/edit.php?id=<?= $sujet['id']?>">Modifier</a>
+                    <form method="post" action="DELETE.php">
+                        <input type="hidden" name="id" value="<?= $sujet['id']?>">
+                        <button class="btn btn-danger btn-sm" type="submit" >Supprimer</button>
                     </form>
+                     
                 </td>
             </tr>
-            <tr>
-                <td>Les jointures SQL</td>
-                <td><span class="badge">Base de données</span></td>
-                <td><span class="badge badge-amber">Moyen</span></td>
-                <td>Nadia Chraibi</td>
-                <td class="actions">
-                    <a class="btn btn-light btn-sm" href="../sujets/edit.php?id=2">Modifier</a>
-                    <form method="post" action="#">
-                        <input type="hidden" name="id" value="2">
-                        <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>
-                    </form>
-                </td>
-            </tr>
+           <?php endforeach ; ?>
+            
         </tbody>
     </table>
 </section>

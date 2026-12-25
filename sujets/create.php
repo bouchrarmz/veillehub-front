@@ -1,3 +1,36 @@
+<?php
+require __DIR__ . '/../config/database.php' ;
+$erreurs = [];
+$titre = '';
+$Catgorie = '';
+$Difficulte= '';
+$Description_s='';
+$formateur_id = 0;
+if( $_SERVER['REQUEST_METHOD']=== 'POST'){
+$titre = trim($_POST['titre']);
+$Catgorie = $_POST['categorie'];
+$Difficulte= $_POST['difficulte'];
+$Description_s=$_POST['description'];
+$formateur_id =(int) $_POST['formateur_id'];
+if($titre===''){
+    $erreurs[] = 'le titre est obligtoire.';
+}
+if($Catgorie===''){
+$erreurs[] = 'Merci de choisir un Catgorie.';
+}
+if($Difficulte===''){
+$erreurs[] = 'Merci de choisir la Difficulte.';
+}
+if($formateur_id===0){
+$erreurs[] = 'Merci de choisir le formateur.';
+}
+if(count($erreurs)===0){
+    $pdo->exec("INSERT INTO sujets (titre ,Catgorie ,Difficulte ,Description_s , formateur_id) VALUES ('$titre' ,'$Catgorie' ,'$Difficulte' ,'$Description_s' , '$formateur_id')");
+    header('Location: index.php?message=ajout');
+exit;
+}
+}
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -7,6 +40,7 @@
     <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
+    <?php print_r($sujets) ?>
 <!-- Barre de navigation -->
 <header class="topbar">
     <div class="topbar-inner">
