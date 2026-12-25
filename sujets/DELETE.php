@@ -1,4 +1,4 @@
-<?php // livres/delete.php : pas de HTML, seulement du POST
+<?php 
 require __DIR__ . '/../config/database.php';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $id = (int) $_POST['id'];
