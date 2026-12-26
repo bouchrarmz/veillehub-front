@@ -37,11 +37,14 @@ $sujets = $pdo->query($req)->fetchAll();
 </div>
 
 <!-- Message de succès -->
+ <?php if(isset($_GET['message']) && $_GET['message']==='ajout') {?>
 <div class="alert alert-success">Le sujet a bien été enregistré.</div>
-
-<!-- Message d'erreur -->
+<?php } ?>
+<?php
+if (isset($_GET['message']) && $_GET['message'] === 'erreur') {
+?>
 <div class="alert alert-error">Ce sujet a déjà été présenté : il ne peut pas être supprimé.</div>
-
+<?php } ?>
 <!-- Tableau des sujets -->
 <section class="card table-wrap">
     <table>

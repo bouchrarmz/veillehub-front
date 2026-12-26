@@ -21,21 +21,8 @@ if (count($err)===0){
       header('Location: index.php?message=ajout');
 exit;
 }
-
-
-
 }
-
-
-
-
-
-
 ?>
-
-
-
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -68,13 +55,16 @@ exit;
 </div>
 
 <!-- Message d'erreur -->
+ <?php if(count($err)!= 0) : ?>
 <div class="alert alert-error">
     Merci de corriger les erreurs suivantes :
     <ul>
-        <li>L'adresse email n'est pas valide.</li>
+        <?php foreach($err  as $e ) :?>
+        <li> <?= $e ?></li>
+        <?php endforeach ;?>
     </ul>
 </div>
-
+<?php endif ; ?>
 <!-- Formulaire -->
 <section class="card">
     <form class="form" method="post" action="" novalidate>

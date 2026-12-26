@@ -36,12 +36,13 @@
         <h1>Apprenants</h1>
         <p class="subtitle">Les apprenants de la classe.</p>
     </div>
-    <a class="btn" href="../apprenants/create.php">+ Ajouter un apprenant</a>
+    <a class="btn" href="../apprenants/create.php"> + Ajouter un apprenant</a>
 </div>
 
 <!-- Message de succès -->
+ <?php if(isset($_GET['message'] ) && $_GET['message']='ajout' ){ ?>
 <div class="alert alert-success">L'apprenant a bien été enregistré.</div>
-
+<?php } ;?>
 <!-- Tableau des apprenants -->
 <section class="card table-wrap">
     <table>
@@ -56,12 +57,11 @@
         <tbody>
             <?php foreach ($apprenants as $app) :?>
             <tr>
-                
                 <td><?= htmlspecialchars($app['Nom_prenom'])?></td>
                 <td><?= htmlspecialchars($app['Email'])?></td>
                 <td><span class="badge"><?= htmlspecialchars($app['Classe'])?></span></td>
                 <td class="actions">
-                    <a class="btn btn-light btn-sm" href="../apprenants/edit.php?id=<?= $fapp['id']?>">Modifier</a>
+                    <a class="btn btn-light btn-sm" href="../apprenants/edit.php?id=<?= $app['id']?>">Modifier</a>
                     <form method="post" action="delete.php">
                         <input type="hidden" name="id" value="<?= $app['id']?>">
                         <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>

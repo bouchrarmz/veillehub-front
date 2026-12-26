@@ -1,19 +1,32 @@
 <?php
 require __DIR__ . '/../config/database.php';
-$id= $_GET['id'];
-
+$id=  (int) $_GET['id'];
+$err=[];
 if($_SERVER['REQUEST_METHOD']=== 'POST'){
 $titre = trim($_POST['titre']);
 $Catgorie = $_POST['categorie'];
 var_dump($Catgorie);
 $Difficulte= $_POST['difficulte'];
-$Description_s=$_POST['Description_s'];
+$Description_s = $_POST['description'];
 $formateur_id =(int) $_POST['formateur_id'];
+if($titre===''){
+    $err[] = 'le titre est obligtoire.';
+}
+if($Catgorie===''){
+$err[] = 'Merci de choisir un Catgorie.';
+}
+if($Difficulte===''){
+$err[] = 'Merci de choisir la Difficulte.';
+}
+if($formateur_id===0){
+$err[] = 'Merci de choisir le formateur.';
+}
+if(count($err)=== 0){
 $pdo->query("UPDATE sujets SET titre ='$titre' , Catgorie = '$Catgorie' , Difficulte ='$Difficulte' 
 , Description_s = '$Description_s' ,Formateur_id ='$formateur_id' where id = $id");
 header("Location: index.php");
-
 exit;
+}
 }
 echo $sujets['Description_s'] ;
 
@@ -73,17 +86,21 @@ $formateur_id = $sujets['Formateur_id'];
 </div>
 
 <!-- Message d'erreur -->
+ <?php if(count($err)!=0 ): ?>
 <div class="alert alert-error">
     Merci de corriger les erreurs suivantes :
     <ul>
-        <li>La difficulté doit être 1, 2 ou 3.</li>
+        <?php foreach($err as $e) :  ?>
+        <li> <?= $e ?></li>
+        <?php endforeach ;?>
     </ul>
 </div>
+<?php endif ;?>
 
 <!-- Formulaire -->
 <section class="card">
     <form class="form" method="post" action="" novalidate>
-        <input type="hidden" name="id" value="1">
+        <input type="hidden" name="id" value="<?= $id?>">
         <div>
             <label for="titre">Titre</label>
             <input type="text" id="titre" name="titre" value="<?= htmlspecialchars($sujets['titre']) ?>">

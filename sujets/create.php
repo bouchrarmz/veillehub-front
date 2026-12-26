@@ -66,13 +66,19 @@ $formateur=$pdo->query('SELECT * FROM formateurs');
 </div>
 
 <!-- Message d'erreur -->
+ <?php if (count($erreurs)!=0): ?>
 <div class="alert alert-error">
-    Merci de corriger les erreurs suivantes :
-    <ul>
-        <li>Le titre est obligatoire.</li>
-    </ul>
-</div>
 
+    Merci de corriger les erreurs suivantes :
+   
+    <ul>
+         <?php foreach($erreurs as $e) :?>
+        <li><?= $e ?></li>
+        <?php endforeach ;?>
+    </ul>
+
+</div>
+<?php endif; ?>
 <!-- Formulaire -->
 <section class="card">
     <form class="form" method="post" action="" novalidate>

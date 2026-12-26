@@ -30,6 +30,10 @@ CREATE TABLE  formateurs (
     Feedback text NULL ,
     apprenant_id  INT not null,
     sujet_id INT NOT NULL ,
-    foreign KEY(apprenant_id) references apprenants(id),
-    FOREIGN KEY (sujet_id) references sujets(id)
+    foreign KEY(apprenant_id) references apprenants(id) on DELETE CASCADE,
+    FOREIGN KEY (sujet_id) references sujets(id) on delete rest 
    );
+   ALTER table presentation
+add foreign KEY(apprenant_id) references apprenants(id) on DELETE CASCADE,
+add  Foreign Key (sujet_id) REFERENCES sujets(id) on delete RESTRICT;
+   
