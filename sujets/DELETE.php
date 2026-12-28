@@ -14,5 +14,4 @@ catch(PDOException $e){
 header('Location: index.php?message=erreur');
 exit;
 }
-
 ?>

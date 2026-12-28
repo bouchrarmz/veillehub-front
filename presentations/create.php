@@ -1,3 +1,45 @@
+
+
+<?php
+$err=[];
+$date='';
+$sujet='';
+$apprenet='';
+if( $_SERVER['REQUEST_METHOD']=== 'POST'){
+$date=$_POST['date_presentation'];
+$sujet=$_POST['sujet_id'];
+$apprenet=['apprenant_id"'];
+ if($sujet==='')
+    {
+     $err[]='la date est obligatoire ';
+    }
+    if($sujet===''){
+      $err[]='merci de seclictoiner le sujet ';
+    }
+    if($apprenet){
+   $err[]='merci de seclictoiner l apprenant ';
+    }
+    if(count($err)===0){
+
+
+
+    
+$pdo->exec("INSERT INTO   presentations (sujet, Date_présentation,  apprenant_id) VALUES
+(sujet='$sujet', Date_présentation =$date, apprenant_id='$apprenet'");
+    }
+}
+
+
+?>
+<?php
+$app = $pdo->query("SELECT * FROM apprenants")->fetchAll();
+
+$sujets = $pdo->query("SELECT * FROM sujets")->fetchAll();
+
+
+?>
+
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -43,18 +85,21 @@
         <div class="form-row">
             <div>
                 <label for="apprenant_id">Apprenant</label>
+                
                 <select id="apprenant_id" name="apprenant_id">
+                    <?php foreach($app as $a) :?>
                     <option value="">— Choisir un apprenant —</option>
-                    <option value="1">Salma Idrissi</option>
-                    <option value="2">Yassine Amrani</option>
+                    <option value="<?= $a['id']?>"><?= $a['titre']?></option>
+                    <?php endforeach ;?>
                 </select>
             </div>
             <div>
                 <label for="sujet_id">Sujet</label>
                 <select id="sujet_id" name="sujet_id">
+                    <?php foreach($sujets as $s) :?>
                     <option value="">— Choisir un sujet —</option>
-                    <option value="1">Docker pour les débutants</option>
-                    <option value="2">Les jointures SQL</option>
+                    <option value="<?= $s['id']?>"><?= $s['titre']?></option>
+                   <?php endforeach ;?>
                 </select>
             </div>
         </div>

@@ -1,3 +1,18 @@
+<?php
+require __DIR__ . '/../config/database.php';
+
+$presentations = $pdo->query("
+    SELECT presentations.*, sujets.titre, apprenants.Nom_prenom
+    FROM presentations
+    JOIN sujets ON sujets.id = presentations.sujet_id
+    JOIN apprenants ON apprenants.id = presentations.apprenant_id
+");
+
+?>
+
+
+
+
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -47,34 +62,23 @@
             </tr>
         </thead>
         <tbody>
+            <?php foreach ($presentations as $p) :?>
             <tr>
-                <td>15/12/2026</td>
-                <td>Salma Idrissi</td>
-                <td>Docker pour les débutants</td>
-                <td><span class="badge badge-green">17 / 20</span></td>
-                <td>Démo claire, très bonne gestion du temps.</td>
+                <td><?= $p['Date_prsentation']?></td>
+                <td><?= $p['Nom_prenom']?></td>
+                <td><?= $p['sujet']?></td>
+                <td><span class="badge badge-green"><?= $p['Note']?> / 20</span></td>
+                <td><?= $p['Feedback']?></td>
                 <td class="actions">
-                    <a class="btn btn-light btn-sm" href="../presentations/edit.php?id=1">Noter</a>
-                    <form method="post" action="#">
-                        <input type="hidden" name="id" value="1">
+                    <a class="btn btn-light btn-sm" href="../presentations/edit.php?id=<?= $p['id']?>">Noter</a>
+                    <form method="post" action="delete.php">
+                        <input type="hidden" name="id" value="<?= $p['id']?>">
                         <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>
                     </form>
                 </td>
             </tr>
-            <tr>
-                <td>22/12/2026</td>
-                <td>Yassine Amrani</td>
-                <td>Les jointures SQL</td>
-                <td><span class="badge badge-amber">Pas encore notée</span></td>
-                <td class="empty">—</td>
-                <td class="actions">
-                    <a class="btn btn-light btn-sm" href="../presentations/edit.php?id=2">Noter</a>
-                    <form method="post" action="#">
-                        <input type="hidden" name="id" value="2">
-                        <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>
-                    </form>
-                </td>
-            </tr>
+            <?php endforeach ;?>
+            
         </tbody>
     </table>
 </section>
